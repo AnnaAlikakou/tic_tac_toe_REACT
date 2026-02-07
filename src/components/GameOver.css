@@ -1,0 +1,90 @@
+#popUp {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 20px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  border: 3px solid rgba(231, 76, 60, 0.8);
+  text-align: center;
+  min-width: 300px;
+  max-width: 90%;
+  animation: popUpIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes popUpIn {
+  0% {
+    transform: translate(-50%, -50%) scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+#popUp h2 {
+  font-size: clamp(1.8rem, 4vw, 2.5rem);
+  color: #e74c3c;
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+#popUp p {
+  font-size: clamp(1.2rem, 3vw, 1.5rem);
+  color: #2c3e50;
+  margin-bottom: 2rem;
+  font-weight: 600;
+}
+
+#popUp button {
+  background: linear-gradient(135deg, #e74c3c 0%, #ff6b6b 100%);
+  border: none;
+  color: #ffffff;
+  padding: 1rem 2.5rem;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  box-shadow: 0 8px 20px rgba(231, 76, 60, 0.4);
+}
+
+#popUp button:hover {
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 100%);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(231, 76, 60, 0.5);
+}
+
+#popUp button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+@media (max-width: 480px) {
+  #popUp {
+    padding: 2rem 1.5rem;
+    min-width: 250px;
+  }
+
+  #popUp h2 {
+    margin-bottom: 1rem;
+  }
+
+  #popUp p {
+    margin-bottom: 1.5rem;
+  }
+
+  #popUp button {
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+  }
+}

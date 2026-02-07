@@ -1,0 +1,350 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #4a9fd8 0%, #6bb4e6 100%);
+  color: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2rem;
+  padding: 2rem 1rem;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+header img {
+  width: 80px;
+  height: 80px;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+header h1 {
+  font-size: clamp(1.5rem, 5vw, 3rem);
+  background: linear-gradient(135deg, #e74c3c 0%, #ff6b6b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  gap: 3rem;
+}
+
+#container {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(140, 165, 180, 0.4);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+#players {
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+#players li {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(240, 235, 220, 0.95);
+  border-radius: 15px;
+  padding: 1.5rem;
+  border: 3px solid rgba(200, 190, 170, 0.8);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+#players li:hover {
+  transform: translateY(-5px);
+  border-color: rgba(231, 76, 60, 0.8);
+  box-shadow: 0 10px 30px rgba(231, 76, 60, 0.3);
+}
+
+#players li.active {
+  background: rgba(230, 157, 129, 0.95);
+}
+
+#players li.active button {
+  color: #f2f2f2;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.player-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #2c3e50;
+  flex: 1;
+}
+
+.player-name input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid rgba(231, 76, 60, 0.5);
+  border-radius: 8px;
+  padding: 0.5rem;
+  color: #2c3e50;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.player-name input:focus {
+  outline: none;
+  border-color: #e74c3c;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 15px rgba(231, 76, 60, 0.3);
+}
+
+.player-symbol {
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(135deg, #e74c3c 0%, #ff6b6b 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+}
+
+#players button {
+  background: rgba(231, 76, 60, 0.2);
+  border: 2px solid #e74c3c;
+  color: #e74c3c;
+  padding: 0.7rem 1.5rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#players button:hover {
+  background: #e74c3c;
+  color: #ffffff;
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(231, 76, 60, 0.4);
+}
+
+#players button:active {
+  transform: scale(0.98);
+}
+
+#main-game {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 400px;
+}
+
+#main-game > li {
+  display: contents;
+}
+
+#main-game ol {
+  list-style: none;
+  display: contents;
+}
+
+#main-game button {
+  width: 100%;
+  aspect-ratio: 1;
+  min-height: 80px;
+  background: linear-gradient(135deg, #5ba3d0 0%, #7eb8dc 100%);
+  border: 4px solid rgba(255, 255, 255, 0.6);
+  border-radius: 15px;
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2), 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+#main-game button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+#main-game button:hover::before {
+  width: 150%;
+  height: 150%;
+}
+
+#main-game button:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  transform: scale(1.05);
+  box-shadow: inset 0 -5px 10px rgba(0, 0, 0, 0.2), 0 10px 30px rgba(255, 255, 255, 0.3);
+}
+
+#main-game button:active {
+  transform: scale(0.95);
+}
+
+#main-game button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  #container {
+    padding: 1.5rem;
+  }
+
+  #players {
+    flex-direction: column;
+  }
+
+  #players li {
+    min-width: 100%;
+  }
+
+  #main-game {
+    gap: 0.75rem;
+  }
+
+  #main-game button {
+    min-height: 70px;
+    font-size: 2rem;
+  }
+
+  header img {
+    width: 60px;
+    height: 60px;
+  }
+  #log {
+    font-size: 16px;
+    line-height: 30px;
+    list-style: none;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+
+  header {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  #container {
+    padding: 1rem;
+  }
+
+  #players li {
+    padding: 1rem;
+  }
+
+  .player-symbol {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  #main-game {
+    gap: 0.5rem;
+  }
+
+  #main-game button {
+    min-height: 60px;
+    font-size: 1.8rem;
+    border-width: 2px;
+  }
+
+  #log {
+    font-size: 16px;
+    line-height: 30px;
+    list-style: none;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+#main-game button:not(:empty) {
+  animation: popIn 0.3s ease;
+}
+
+#log {
+  font-size: 20px;
+  line-height: 40px;
+  list-style: none;
+}
+
